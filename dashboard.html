@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | TourInsights</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dashboard-body-layout">
+
+    <button class="mobile-sidebar-toggle" id="sidebarToggle" onclick="toggleMobileSidebar()" aria-label="Toggle sidebar"><span></span><span></span><span></span></button>
+    <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeMobileSidebar()"></div>
+
+    <aside class="dash-sidebar" id="dashSidebar">
+        <div class="sidebar-top-branding">
+            <h2 class="sidebar-logo">Tour<br>Insights</h2>
+        </div>
+        
+        <nav class="sidebar-menu-links">
+            <ul>
+                <li class="active">
+                    <a href="dashboard.html">
+                        <span class="nav-indicator-line"></span>
+                        Dashboard
+                    </a>
+                </li>
+                <li><a href="summary_page.html">Summary</a></li>
+                <li><a href="about_page.html">About us</a></li>
+                <li><a href="faqs_page.html">FAQs</a></li>
+            </ul>
+        </nav>
+        
+        <div class="sidebar-footer-logout">
+            <a href="#" onclick="openLogoutConfirmation(event)" class="btn-sidebar-logout">Log out</a>
+        </div>
+    </aside>
+
+    <main class="dash-main-workspace">
+        <div class="dash-grid-layout-container">
+            
+            <div class="dash-rect-card rect-greet-track">
+                <div class="greet-track-text-content">
+                    <span class="surveys-taken-label">Surveys<br>Taken:</span>
+                    <h2 class="surveys-count-metric">{#}</h2>
+                </div>
+                <h1 class="greet-profile-headline">Good day, {user name}!</h1>
+            </div>
+
+            <div class="dash-rect-card rect-platform-info rect-platform-unclipped">
+                <div class="platform-info-text-wrapper">
+                    <p class="platform-explainer-paragraph">
+                        <strong>Welcome to your survey portal,</strong> designed exclusively to bridge the gap between your classroom learning and real-world industry experiences. By gathering your unique training insights, this platform helps our department shape a more responsive curriculum that prepares you for the global workforce.
+                    </p>
+                </div>
+                <img src="https://github.com/gavrixen/WEBDEV/blob/main/modded%20plane.png?raw=true" alt="Modded Plane Graphic" class="dash-floating-plane-img">
+            </div>
+
+            <div class="dash-bottom-cards-row">
+                
+                <a href="summary_page.html" class="dash-rect-card rect-nav-summary interactive-scale-card">
+                    <div class="nav-card-inner-content">
+                        <h2 class="nav-card-headline">See the surveys<br>you've taken</h2>
+                        <span class="btn-dash-action-pill">Go</span>
+                    </div>
+                </a>
+
+                <!-- Updated anchor path to load personal_page.html dynamically matching specifications -->
+                <a href="personal_page.html" class="dash-rect-card rect-nav-survey interactive-scale-card">
+                    <div class="nav-card-inner-content">
+                        <h2 class="nav-card-headline">Take the survey<br>now.</h2>
+                        <span class="btn-dash-action-pill primary-pill-spec">Proceed</span>
+                    </div>
+                </a>
+
+            </div>
+
+        </div>
+    </main>
+
+
+    <!-- 1:1 Clean Context Drop Confirm Logout Window Modal Component Overlay -->
+    <div id="logoutConfirmationModal" class="modal-overlay" onclick="closeLogoutModalOutside(event)">
+        <div class="modal-card success-modal-card" style="max-width: 440px; padding: 40px; height: auto;">
+            <button class="modal-close-btn success-close-x" onclick="closeLogoutModal()">&times;</button>
+            <div class="success-icon-celebration-wrapper" style="font-size: 44px; margin-bottom: 15px;">👋</div>
+            <h1 class="success-modal-heading" style="font-size: 26px; margin-bottom: 12px;">Logging Out?</h1>
+            <p class="success-modal-body-text" style="margin-bottom: 25px; font-size: 15px;">Are you sure you want to end your session and return to the main landing page?</p>
+            <div class="confirm-action-buttons-group" style="gap: 12px;">
+                <button type="button" class="confirm-secondary-btn-outline" style="height: 46px; font-size: 15px;" onclick="closeLogoutModal()">Cancel</button>
+                <button type="button" class="confirm-primary-btn-solid" style="height: 46px; font-size: 15px; background-color: #d32f2f; box-shadow: 0 4px 12px rgba(211,47,47,0.25);" onclick="executeFinalSessionLogout()">Log Out</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openLogoutConfirmation(event) {
+            event.preventDefault();
+            const modal = document.getElementById('logoutConfirmationModal');
+            if (modal) {
+                modal.classList.add('active');
+                document.body.classList.add('modal-open');
+            }
+        }
+
+        function closeLogoutModal() {
+            const modal = document.getElementById('logoutConfirmationModal');
+            if (modal) {
+                modal.classList.remove('active');
+                document.body.classList.remove('modal-open');
+            }
+        }
+
+        function closeLogoutModalOutside(event) {
+            if (event.target.id === 'logoutConfirmationModal') {
+                closeLogoutModal();
+            }
+        }
+
+        function executeFinalSessionLogout() {
+            closeLogoutModal();
+            window.location.href = 'index.html';
+        }
+    </script>
+
+
+        function toggleMobileSidebar() {
+            const sidebar = document.getElementById('dashSidebar');
+            const overlay = document.getElementById('sidebarOverlay');
+            sidebar.classList.toggle('mobile-open');
+            overlay.classList.toggle('active');
+        }
+
+        function closeMobileSidebar() {
+            const sidebar = document.getElementById('dashSidebar');
+            const overlay = document.getElementById('sidebarOverlay');
+            sidebar.classList.remove('mobile-open');
+            overlay.classList.remove('active');
+        }
+
+</body>
+</html>

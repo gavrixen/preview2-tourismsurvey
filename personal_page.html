@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Survey | TourInsights</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dashboard-body-layout">
+
+    <button class="mobile-sidebar-toggle" id="sidebarToggle" onclick="toggleMobileSidebar()" aria-label="Toggle sidebar"><span></span><span></span><span></span></button>
+    <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeMobileSidebar()"></div>
+
+    <aside class="dash-sidebar" id="dashSidebar">
+        <div class="sidebar-top-branding">
+            <h2 class="sidebar-logo">Tour<br>Insights</h2>
+        </div>
+        
+        <nav class="sidebar-menu-links">
+            <ul>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="summary_page.html">Summary</a></li>
+                <li><a href="about_page.html">About us</a></li>
+                <li><a href="faqs_page.html">FAQs</a></li>
+            </ul>
+        </nav>
+        
+        <div class="sidebar-footer-logout">
+            <a href="#" onclick="openLogoutConfirmation(event)" class="btn-sidebar-logout">Log out</a>
+        </div>
+    </aside>
+
+    <main class="dash-main-workspace">
+        <div class="personal-page-grid-container">
+            
+            <!-- Rectangle 1: Personal Information Card with integrated options from old source -->
+            <div class="personal-form-section-card">
+                <h1 class="personal-section-heading">Personal Information</h1>
+                
+                <div class="terms-compliance-banner-strip">
+                    <div class="compliance-checkbox-custom-box">
+                        <input type="checkbox" id="acceptTerms" class="compliance-native-checkbox" required>
+                        <span class="compliance-checkbox-visual-marker"></span>
+                    </div>
+                    <label for="acceptTerms" class="compliance-banner-text">Accept terms of use and privacy policy before filling up.</label>
+                    <div class="compliance-info-icon-marker">i</div>
+                </div>
+
+                <div class="personal-form-inputs-grid">
+                    <div class="input-field-block">
+                        <label class="input-label-text">First Name</label>
+                        <input type="text" name="firstname" class="custom-input-box" placeholder="Enter first name">
+                    </div>
+                    <div class="input-field-block">
+                        <label class="input-label-text">Last Name</label>
+                        <input type="text" name="lastname" class="custom-input-box" placeholder="Enter last name">
+                    </div>
+                    <div class="input-field-block">
+                        <label class="input-label-text">Course</label>
+                        <input type="text" name="course" class="custom-input-box" placeholder="Enter course">
+                    </div>
+                    <div class="input-field-block">
+                        <label class="input-label-text">Date of Birth</label>
+                        <div class="dob-grid-3col">
+                            <div class="select-wrapper">
+                                <select name="b_month" class="custom-input-box select-field-box">
+                                    <option disabled selected>Month</option>
+                                    <option>January</option><option>February</option><option>March</option>
+                                    <option>April</option><option>May</option><option>June</option>
+                                    <option>July</option><option>August</option><option>September</option>
+                                    <option>October</option><option>November</option><option>December</option>
+                                </select>
+                            </div>
+                            <div class="select-wrapper">
+                                <select id="day-select" name="b_day" class="custom-input-box select-field-box">
+                                    <option disabled selected>Day</option>
+                                    <script>for(let i=1;i<=31;i++) document.write(`<option value="${i}">${i}</option>`);</script>
+                                </select>
+                            </div>
+                            <div class="select-wrapper">
+                                <select id="year-select" name="b_year" class="custom-input-box select-field-box">
+                                    <option disabled selected>Year</option>
+                                    <script>for(let i=2012;i>1970;i--) document.write(`<option value="${i}">${i}</option>`);</script>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="input-field-block">
+                        <label class="input-label-text">Year</label>
+                        <div class="select-wrapper">
+                            <select name="s_year" class="custom-input-box select-field-box">
+                                <option disabled selected>Select year</option>
+                                <option>1st Year</option>
+                                <option>2nd Year</option>
+                                <option>3rd Year</option>
+                                <option>4th Year</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="input-field-block">
+                        <label class="input-label-text">Gender</label>
+                        <div class="select-wrapper">
+                            <select name="gender" class="custom-input-box select-field-box">
+                                <option disabled selected>Select gender</option>
+                                <option>Male</option>
+                                <option>Female</option>
+                                <option>Non-binary</option>
+                                <option>Prefer not to say</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="input-field-block">
+                        <label class="input-label-text">Section</label>
+                        <input type="text" class="custom-input-box" placeholder="Enter section">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Rectangle 2: Skills Evaluation Card with choices synced from old personal page -->
+            <div class="personal-form-section-card">
+                <h1 class="personal-section-heading">Skills Evaluation</h1>
+                
+                <div class="evaluation-vertical-inputs-stack">
+                    <div class="input-field-block" id="skills-dynamic-area">
+                        <label class="input-label-text">Which skills do you feel confident in?</label>
+                        <div class="select-wrapper">
+                            <select name="skills_confident" class="custom-input-box select-field-box" onchange="checkDynamicSkillOther(this)">
+                                <option disabled selected>Select skill</option>
+                                <option>Communication</option>
+                                <option>Customer Service</option>
+                                <option>Tour Guiding</option>
+                                <option>Planning</option>
+                                <option value="other">Other...</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="input-field-block">
+                        <label class="input-label-text">Which skills do you think you still need to improve?</label>
+                        <input type="text" name="skills_improvement" class="custom-input-box" placeholder="Type skills here">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Rectangle 3: Experience Evaluation Card with options and rating systems integrated from source -->
+            <div class="personal-form-section-card">
+                <h1 class="personal-section-heading">Experience Evaluation</h1>
+                
+                <div class="evaluation-vertical-inputs-stack">
+                    <div class="input-field-block" id="spec-dynamic-area">
+                        <label class="input-label-text">What is your specialization?</label>
+                        <div class="select-wrapper">
+                            <select name="specialization" class="custom-input-box select-field-box" onchange="checkDynamicSpecOther(this)">
+                                <option disabled selected>Select specialization</option>
+                                <option>Tourism Management</option>
+                                <option>Hospitality</option>
+                                <option>Travel Services</option>
+                                <option value="other">Other...</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="input-field-block">
+                        <label class="input-label-text">Are you currently taking any tourism-related internship or OJT?</label>
+                        <div class="select-wrapper">
+                            <select name="ojt_status" class="custom-input-box select-field-box">
+                                <option disabled selected>Select Yes/No</option>
+                                <option>Yes</option>
+                                <option>No</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="input-field-block">
+                        <label class="input-label-text">How would you rate your overall learning experience in your course?</label>
+                        <div class="select-wrapper">
+                            <select name="learning_rating" class="custom-input-box select-field-box">
+                                <option disabled selected>Select rating</option>
+                                <option value="5">(5) ⭐⭐⭐⭐⭐</option>
+                                <option value="4">(4) ⭐⭐⭐⭐</option>
+                                <option value="3">(3) ⭐⭐⭐</option>
+                                <option value="2">(2) ⭐⭐</option>
+                                <option value="1">(1) ⭐</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="input-field-block">
+                        <label class="input-label-text">Do you feel prepared to work in the tourism industry?</label>
+                        <input type="text" name="overall_exp" class="custom-input-box" placeholder="Type here">
+                    </div>
+                    
+                    <div class="survey-action-footer-placement">
+                        <a href="tourismsurvey.html" style="text-decoration: none; width: 100%; max-width: 450px;">
+                            <button type="button" class="primary-login-btn personal-survey-submit-btn-placeholder">Proceed to Tourism Questions</button>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- 1:1 Clean Context Drop Confirm Logout Window Modal Component Overlay -->
+    <div id="logoutConfirmationModal" class="modal-overlay" onclick="closeLogoutModalOutside(event)">
+        <div class="modal-card success-modal-card" style="max-width: 440px; padding: 40px; height: auto;">
+            <button class="modal-close-btn success-close-x" onclick="closeLogoutModal()">&times;</button>
+            <div class="success-icon-celebration-wrapper" style="font-size: 44px; margin-bottom: 15px;">👋</div>
+            <h1 class="success-modal-heading" style="font-size: 26px; margin-bottom: 12px;">Logging Out?</h1>
+            <p class="success-modal-body-text" style="margin-bottom: 25px; font-size: 15px;">Are you sure you want to end your session and return to the main landing page?</p>
+            <div class="confirm-action-buttons-group" style="gap: 12px;">
+                <button type="button" class="confirm-secondary-btn-outline" style="height: 46px; font-size: 15px;" onclick="closeLogoutModal()">Cancel</button>
+                <button type="button" class="confirm-primary-btn-solid" style="height: 46px; font-size: 15px; background-color: #d32f2f; box-shadow: 0 4px 12px rgba(211,47,47,0.25);" onclick="executeFinalSessionLogout()">Log Out</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function checkDynamicSkillOther(selectElement) {
+            if (selectElement.value === 'other') {
+                const container = document.getElementById('skills-dynamic-area');
+                const customInput = document.createElement('input');
+                customInput.type = 'text';
+                customInput.name = 'skills_confident';
+                customInput.className = 'custom-input-box';
+                customInput.placeholder = 'Type custom skill here';
+                customInput.style.marginTop = '10px';
+                container.appendChild(customInput);
+                customInput.focus();
+            }
+        }
+
+        function checkDynamicSpecOther(selectElement) {
+            if (selectElement.value === 'other') {
+                const container = document.getElementById('spec-dynamic-area');
+                const customInput = document.createElement('input');
+                customInput.type = 'text';
+                customInput.name = 'specialization';
+                customInput.className = 'custom-input-box';
+                customInput.placeholder = 'Type custom specialization here';
+                customInput.style.marginTop = '10px';
+                container.appendChild(customInput);
+                customInput.focus();
+            }
+        }
+
+        function openLogoutConfirmation(event) {
+            event.preventDefault();
+            const modal = document.getElementById('logoutConfirmationModal');
+            if (modal) {
+                modal.classList.add('active');
+                document.body.classList.add('modal-open');
+            }
+        }
+
+        function closeLogoutModal() {
+            const modal = document.getElementById('logoutConfirmationModal');
+            if (modal) {
+                modal.classList.remove('active');
+                document.body.classList.remove('modal-open');
+            }
+        }
+
+        function closeLogoutModalOutside(event) {
+            if (event.target.id === 'logoutConfirmationModal') {
+                closeLogoutModal();
+            }
+        }
+
+        function executeFinalSessionLogout() {
+            closeLogoutModal();
+            window.location.href = 'index.html';
+        }
+    </script>
+
+
+        function toggleMobileSidebar() {
+            const sidebar = document.getElementById('dashSidebar');
+            const overlay = document.getElementById('sidebarOverlay');
+            sidebar.classList.toggle('mobile-open');
+            overlay.classList.toggle('active');
+        }
+
+        function closeMobileSidebar() {
+            const sidebar = document.getElementById('dashSidebar');
+            const overlay = document.getElementById('sidebarOverlay');
+            sidebar.classList.remove('mobile-open');
+            overlay.classList.remove('active');
+        }
+
+</body>
+</html>

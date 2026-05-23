@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tourism Survey | TourInsights</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dashboard-body-layout">
+
+    <!-- Static Navigation Sidebar Component Matrix Panel (Consistent across internal views) -->
+        <button class="mobile-sidebar-toggle" id="sidebarToggle" onclick="toggleMobileSidebar()" aria-label="Toggle sidebar"><span></span><span></span><span></span></button>
+    <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeMobileSidebar()"></div>
+
+    <aside class="dash-sidebar" id="dashSidebar">
+        <div class="sidebar-top-branding">
+            <h2 class="sidebar-logo">Tour<br>Insights</h2>
+        </div>
+        
+        <nav class="sidebar-menu-links">
+            <ul>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="summary_page.html">Summary</a></li>
+                <li><a href="about_page.html">About us</a></li>
+                <li><a href="faqs_page.html">FAQs</a></li>
+            </ul>
+        </nav>
+        
+        <div class="sidebar-footer-logout">
+            <a href="#" onclick="openLogoutConfirmation(event)" class="btn-sidebar-logout">Log out</a>
+        </div>
+    </aside>
+
+    <!-- Main Content Workspace Feed - Survey Layout Panels -->
+    <main class="dash-main-workspace">
+        <div class="ts-workspace-wrapper">
+
+            <!-- SURVEY PAGE 1 -->
+            <div class="ts-page ts-active" id="ts-page1">
+                <div class="ts-form-section-card">
+                    <h1 class="ts-main-display-heading">Tourism Survey</h1>
+                    <h2 class="ts-sub-section-title">Welcome!</h2>
+                    <p class="ts-welcome-explainer-text">This short survey will help improve tourism experiences.</p>
+                    <div class="ts-action-footer-placement">
+                        <button class="ts-primary-action-btn" onclick="nextPage(2)">Start Survey</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SURVEY PAGE 2 -->
+            <div class="ts-page" id="ts-page2">
+                <div class="ts-form-section-card">
+                    <h1 class="ts-main-display-heading">Tourism Questions</h1>
+
+                    <div class="ts-vertical-inputs-grid-stack">
+                        <div class="input-field-block">
+                            <label class="input-label-text">Have you participated in tourism activities? (tours, events, seminars)</label>
+                            <div class="select-wrapper">
+                                <select class="custom-input-box select-field-box" required>
+                                    <option value="" disabled selected>-- YES or NO --</option>
+                                    <option>Yes</option>
+                                    <option>No</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="input-field-block">
+                            <label class="input-label-text">Which tourist destination did you visit?</label>
+                            <input class="custom-input-box" type="text">
+                        </div>
+
+                        <div class="input-field-block">
+                            <label class="input-label-text">When did you visit?</label>
+                            <input class="custom-input-box" type="date">
+                        </div>
+
+                        <div class="input-field-block">
+                            <label class="input-label-text">How did you hear about this place?</label>
+                            <input class="custom-input-box" type="text" placeholder="Social media, friends, ads...">
+                        </div>
+
+                        <h2 class="ts-sub-section-title spacing-divider-top">Experience Rating</h2>
+
+                        <div class="ts-asymmetric-input-row-grid">
+                            <div class="input-field-block">
+                                <label class="input-label-text">Overall Experience</label>
+                                <div class="select-wrapper">
+                                    <select class="custom-input-box select-field-box" required>
+                                        <option value="" disabled selected>-- Select Rating --</option>
+                                        <option>Excellent</option><option>Good</option><option>Fair</option><option>Poor</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="input-field-block">
+                                <label class="input-label-text">Cleanliness</label>
+                                <div class="select-wrapper">
+                                    <select class="custom-input-box select-field-box" required>
+                                        <option value="" disabled selected>-- Select Rating --</option>
+                                        <option>Excellent</option><option>Good</option><option>Fair</option><option>Poor</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="ts-asymmetric-input-row-grid">
+                            <div class="input-field-block">
+                                <label class="input-label-text">Safety</label>
+                                <div class="select-wrapper">
+                                    <select class="custom-input-box select-field-box" required>
+                                        <option value="" disabled selected>-- Select Rating --</option>
+                                        <option>Excellent</option><option>Good</option><option>Fair</option><option>Poor</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="input-field-block">
+                                <label class="input-label-text">Accessibility</label>
+                                <div class="select-wrapper">
+                                    <select class="custom-input-box select-field-box" required>
+                                        <option value="" disabled selected>-- Select Rating --</option>
+                                        <option>Excellent</option><option>Good</option><option>Fair</option><option>Poor</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="input-field-block">
+                            <label class="input-label-text">Friendliness of locals/staff</label>
+                            <div class="select-wrapper">
+                                <select class="custom-input-box select-field-box" required>
+                                    <option value="" disabled selected>-- Select Rating --</option>
+                                    <option>Excellent</option><option>Good</option><option>Fair</option><option>Poor</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <h2 class="ts-sub-section-title spacing-divider-top">Services & Facilities</h2>
+
+                        <div class="ts-asymmetric-input-row-grid">
+                            <div class="input-field-block">
+                                <label class="input-label-text">Are you satisfied with facilities?</label>
+                                <div class="select-wrapper">
+                                    <select class="custom-input-box select-field-box" required>
+                                        <option value="" disabled selected>-- YES or NO --</option>
+                                        <option>Yes</option><option>No</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="input-field-block">
+                                <label class="input-label-text">Were prices reasonable?</label>
+                                <div class="select-wrapper">
+                                    <select class="custom-input-box select-field-box" required>
+                                        <option value="" disabled selected>-- YES or NO --</option>
+                                        <option>Yes</option><option>No</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="input-field-block">
+                            <label class="input-label-text">Was signage clear and helpful?</label>
+                            <div class="select-wrapper">
+                                <select class="custom-input-box select-field-box" required>
+                                    <option value="" disabled selected>-- YES or NO --</option>
+                                    <option>Yes</option><option>No</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="ts-double-action-navigation-footer">
+                        <button class="ts-secondary-outline-btn" onclick="nextPage(1)">Back</button>
+                        <button class="ts-primary-action-btn button-split-width" onclick="nextPage(3)">Next</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SURVEY PAGE 3 -->
+            <div class="ts-page" id="ts-page3">
+                <div class="ts-form-section-card">
+                    <h1 class="ts-main-display-heading">Satisfaction & Recommendation</h1>
+
+                    <div class="ts-vertical-inputs-grid-stack">
+                        <div class="input-field-block">
+                            <label class="input-label-text">What did you like most about the place?</label>
+                            <textarea class="custom-input-box text-area-input-box" rows="3"></textarea>
+                        </div>
+
+                        <div class="input-field-block">
+                            <label class="input-label-text">What did you dislike or find lacking?</label>
+                            <textarea class="custom-input-box text-area-input-box" rows="3"></textarea>
+                        </div>
+
+                        <div class="ts-asymmetric-input-row-grid">
+                            <div class="input-field-block">
+                                <label class="input-label-text">Would you recommend this place?</label>
+                                <div class="select-wrapper">
+                                    <select class="custom-input-box select-field-box" required>
+                                        <option value="" disabled selected>-- YES or NO --</option>
+                                        <option>Yes</option><option>No</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="input-field-block">
+                                <label class="input-label-text">Would you visit again?</label>
+                                <div class="select-wrapper">
+                                    <select class="custom-input-box select-field-box" required>
+                                        <option value="" disabled selected>-- YES or NO --</option>
+                                        <option>Yes</option><option>No</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <h2 class="ts-sub-section-title spacing-divider-top">Suggestions</h2>
+
+                        <div class="input-field-block">
+                            <label class="input-label-text">What improvements would you suggest?</label>
+                            <textarea class="custom-input-box text-area-input-box" rows="3"></textarea>
+                        </div>
+
+                        <div class="input-field-block">
+                            <label class="input-label-text">Additional comments</label>
+                            <textarea class="custom-input-box text-area-input-box" rows="3"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="ts-double-action-navigation-footer">
+                        <button class="ts-secondary-outline-btn" onclick="nextPage(2)">Back</button>
+                        <button class="ts-primary-action-btn button-split-width" onclick="submitForm()">Submit</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+        function nextPage(pageNum) {
+            document.querySelectorAll('.ts-page').forEach(p => p.classList.remove('ts-active'));
+            document.getElementById('ts-page' + pageNum).classList.add('ts-active');
+            window.scrollTo({ top: 0, behavior: 'smooth' }); // Smooth view scroll to layout head upon link state steps transitions
+        }
+
+        function submitForm() {
+            alert('Survey submitted! Thank you.');
+        }
+    </script>
+
+
+    <!-- 1:1 Clean Context Drop Confirm Logout Window Modal Component Overlay -->
+    <div id="logoutConfirmationModal" class="modal-overlay" onclick="closeLogoutModalOutside(event)">
+        <div class="modal-card success-modal-card" style="max-width: 440px; padding: 40px; height: auto;">
+            <button class="modal-close-btn success-close-x" onclick="closeLogoutModal()">&times;</button>
+            <div class="success-icon-celebration-wrapper" style="font-size: 44px; margin-bottom: 15px;">👋</div>
+            <h1 class="success-modal-heading" style="font-size: 26px; margin-bottom: 12px;">Logging Out?</h1>
+            <p class="success-modal-body-text" style="margin-bottom: 25px; font-size: 15px;">Are you sure you want to end your session and return to the main landing page?</p>
+            <div class="confirm-action-buttons-group" style="gap: 12px;">
+                <button type="button" class="confirm-secondary-btn-outline" style="height: 46px; font-size: 15px;" onclick="closeLogoutModal()">Cancel</button>
+                <button type="button" class="confirm-primary-btn-solid" style="height: 46px; font-size: 15px; background-color: #d32f2f; box-shadow: 0 4px 12px rgba(211,47,47,0.25);" onclick="executeFinalSessionLogout()">Log Out</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openLogoutConfirmation(event) {
+            event.preventDefault();
+            const modal = document.getElementById('logoutConfirmationModal');
+            if (modal) {
+                modal.classList.add('active');
+                document.body.classList.add('modal-open');
+            }
+        }
+
+        function closeLogoutModal() {
+            const modal = document.getElementById('logoutConfirmationModal');
+            if (modal) {
+                modal.classList.remove('active');
+                document.body.classList.remove('modal-open');
+            }
+        }
+
+        function closeLogoutModalOutside(event) {
+            if (event.target.id === 'logoutConfirmationModal') {
+                closeLogoutModal();
+            }
+        }
+
+        function executeFinalSessionLogout() {
+            closeLogoutModal();
+            window.location.href = 'index.html';
+        }
+    </script>
+
+
+        function toggleMobileSidebar() {
+            const sidebar = document.getElementById('dashSidebar');
+            const overlay = document.getElementById('sidebarOverlay');
+            sidebar.classList.toggle('mobile-open');
+            overlay.classList.toggle('active');
+        }
+
+        function closeMobileSidebar() {
+            const sidebar = document.getElementById('dashSidebar');
+            const overlay = document.getElementById('sidebarOverlay');
+            sidebar.classList.remove('mobile-open');
+            overlay.classList.remove('active');
+        }
+
+</body>
+</html>
